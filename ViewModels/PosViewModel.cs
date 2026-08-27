@@ -28,6 +28,7 @@ public partial class PosViewModel:ObservableObject {
  [RelayCommand] void Increase(CartItem item)=>cart.Increase(item);
  [RelayCommand] void Decrease(CartItem item)=>cart.Decrease(item);
  [RelayCommand] void Remove(CartItem item)=>cart.Remove(item);
+ [RelayCommand] Task OpenOrderHistory()=>navigation.GoToOrderHistory();
  [RelayCommand] async Task ReviewCheckout(){
   if(!HasItems){await Shell.Current.DisplayAlertAsync("Empty cart","Add at least one product before checkout.","OK");return;}
   await navigation.GoToCheckout();

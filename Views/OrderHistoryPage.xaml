@@ -6,15 +6,26 @@
     xmlns:vm="clr-namespace:MauiPosAssessment.ViewModels"
     Title="Past Completed Orders">
     <Grid Padding="24" RowDefinitions="Auto,*">
-        <VerticalStackLayout Margin="0,0,0,18">
-            <Label
-                FontAttributes="Bold"
-                FontSize="30"
-                Text="Order History" />
-            <Label
-                Style="{StaticResource MutedLabel}"
-                Text="Review completed orders, newest first, and reopen receipts when needed." />
-        </VerticalStackLayout>
+        <Grid
+            Margin="0,0,0,18"
+            ColumnDefinitions="Auto,*,Auto"
+            ColumnSpacing="14">
+            <Button
+                BackgroundColor="{StaticResource SurfaceColor}"
+                Command="{Binding BackToCheckoutCommand}"
+                Text="Back"
+                TextColor="{StaticResource TextPrimaryColor}"
+                VerticalOptions="Center" />
+            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="30"
+                    Text="Order History" />
+                <Label
+                    Style="{StaticResource MutedLabel}"
+                    Text="Review completed orders, newest first, and reopen receipts when needed." />
+            </VerticalStackLayout>
+        </Grid>
 
         <CollectionView
             Grid.Row="1"

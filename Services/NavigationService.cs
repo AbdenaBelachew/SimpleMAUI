@@ -18,6 +18,16 @@ public class NavigationService
         return Shell.Current.Navigation.PushAsync(page);
     }
 
+    public Task GoToCashierCheckout()
+    {
+        return Shell.Current.GoToAsync("//checkout");
+    }
+
+    public Task GoToOrderHistory()
+    {
+        return Shell.Current.GoToAsync("//order-history");
+    }
+
     public Task GoToReceipt(int orderId)
     {
         var page = services.GetRequiredService<ReceiptPage>();

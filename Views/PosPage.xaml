@@ -10,15 +10,28 @@
         ColumnDefinitions="1.3*,420"
         ColumnSpacing="22"
         RowDefinitions="Auto,*">
-        <VerticalStackLayout Grid.ColumnSpan="2" Margin="0,0,0,18">
-            <Label
-                FontAttributes="Bold"
-                FontSize="30"
-                Text="Cashier Checkout" />
-            <Label
-                Style="{StaticResource MutedLabel}"
-                Text="Build the order, review totals, and complete payment from one clean workspace." />
-        </VerticalStackLayout>
+        <Grid
+            Grid.ColumnSpan="2"
+            Margin="0,0,0,18"
+            ColumnDefinitions="*,Auto"
+            ColumnSpacing="16">
+            <VerticalStackLayout Spacing="4">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="30"
+                    Text="Cashier Checkout" />
+                <Label
+                    Style="{StaticResource MutedLabel}"
+                    Text="Build the order, review totals, and complete payment from one clean workspace." />
+            </VerticalStackLayout>
+            <Button
+                Grid.Column="1"
+                BackgroundColor="{StaticResource SurfaceColor}"
+                Command="{Binding OpenOrderHistoryCommand}"
+                Text="Order History"
+                TextColor="{StaticResource TextPrimaryColor}"
+                VerticalOptions="Center" />
+        </Grid>
 
         <Grid Grid.Row="1" RowDefinitions="Auto,*">
             <Border Style="{StaticResource CardBorder}">
