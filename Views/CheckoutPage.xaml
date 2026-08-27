@@ -1,0 +1,188 @@
+<ContentPage
+    x:Class="MauiPosAssessment.Views.CheckoutPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:m="clr-namespace:MauiPosAssessment.Models"
+    Title="Checkout">
+    <ScrollView>
+        <Grid Padding="24">
+            <Border
+                HorizontalOptions="Center"
+                MaximumWidthRequest="940"
+                Style="{StaticResource CardBorder}">
+                <Grid RowDefinitions="Auto,*" RowSpacing="22">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="18">
+                        <VerticalStackLayout Spacing="6">
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="32"
+                                Text="Checkout" />
+                            <Label
+                                Style="{StaticResource MutedLabel}"
+                                Text="Choose a payment method, confirm the sale, and generate the receipt." />
+                        </VerticalStackLayout>
+                        <Button
+                            Grid.Column="1"
+                            BackgroundColor="{StaticResource SurfaceMutedColor}"
+                            Command="{Binding BackToCartCommand}"
+                            Text="Back to Cart"
+                            TextColor="{StaticResource TextPrimaryColor}"
+                            VerticalOptions="Center" />
+                    </Grid>
+
+                    <Grid
+                        Grid.Row="1"
+                        ColumnDefinitions="*,320"
+                        ColumnSpacing="20">
+                        <Border
+                            Padding="18"
+                            Stroke="{StaticResource BorderColor}"
+                            StrokeShape="RoundRectangle 18"
+                            StrokeThickness="1">
+                            <Grid RowDefinitions="Auto,Auto,*" RowSpacing="12">
+                                <Label Style="{StaticResource SectionTitle}" Text="Order Items" />
+                                <Grid
+                                    Grid.Row="1"
+                                    ColumnDefinitions="*,80,100"
+                                    ColumnSpacing="12">
+                                    <Label Style="{StaticResource MutedLabel}" Text="Item" />
+                                    <Label
+                                        Grid.Column="1"
+                                        HorizontalTextAlignment="End"
+                                        Style="{StaticResource MutedLabel}"
+                                        Text="Qty" />
+                                    <Label
+                                        Grid.Column="2"
+                                        HorizontalTextAlignment="End"
+                                        Style="{StaticResource MutedLabel}"
+                                        Text="Total" />
+                                </Grid>
+                                <CollectionView
+                                    Grid.Row="2"
+                                    HeightRequest="360"
+                                    ItemsSource="{Binding CartItems}"
+                                    SelectionMode="None">
+                                    <CollectionView.EmptyView>
+                                        <VerticalStackLayout
+                                            HorizontalOptions="Center"
+                                            Margin="0,48"
+                                            Spacing="8">
+                                            <Label
+                                                FontAttributes="Bold"
+                                                FontSize="18"
+                                                HorizontalTextAlignment="Center"
+                                                Text="No items to checkout." />
+                                            <Label
+                                                Style="{StaticResource MutedLabel}"
+                                                HorizontalTextAlignment="Center"
+                                                Text="Go back to the cart and add products first." />
+                                        </VerticalStackLayout>
+                                    </CollectionView.EmptyView>
+                                    <CollectionView.ItemsLayout>
+                                        <LinearItemsLayout ItemSpacing="8" Orientation="Vertical" />
+                                    </CollectionView.ItemsLayout>
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate x:DataType="m:CartItem">
+                                            <Border
+                                                BackgroundColor="{StaticResource SurfaceMutedColor}"
+                                                Padding="12"
+                                                StrokeShape="RoundRectangle 14"
+                                                StrokeThickness="0">
+                                                <Grid ColumnDefinitions="*,80,100" ColumnSpacing="12">
+                                                    <VerticalStackLayout Spacing="2">
+                                                        <Label
+                                                            FontAttributes="Bold"
+                                                            Text="{Binding Product.Name}" />
+                                                        <Label
+                                                            Style="{StaticResource MutedLabel}"
+                                                            Text="{Binding Product.Sku}" />
+                                                    </VerticalStackLayout>
+                                                    <Label
+                                                        Grid.Column="1"
+                                                        HorizontalTextAlignment="End"
+                                                        Text="{Binding Quantity}"
+                                                        VerticalOptions="Center" />
+                                                    <Label
+                                                        Grid.Column="2"
+                                                        FontAttributes="Bold"
+                                                        HorizontalTextAlignment="End"
+                                                        Text="{Binding LineTotal, StringFormat='${0:F2}'}"
+                                                        VerticalOptions="Center" />
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </Grid>
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="14">
+                            <Border
+                                Padding="18"
+                                Stroke="{StaticResource BorderColor}"
+                                StrokeShape="RoundRectangle 18"
+                                StrokeThickness="1">
+                                <VerticalStackLayout Spacing="12">
+                                    <Label Style="{StaticResource SectionTitle}" Text="Payment" />
+                                    <Label
+                                        Style="{StaticResource MutedLabel}"
+                                        Text="Mock payment only. No real gateway is called." />
+                                    <Picker
+                                        ItemsSource="{Binding PaymentMethods}"
+                                        SelectedItem="{Binding SelectedPaymentMethod}"
+                                        Title="Select payment method" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border
+                                BackgroundColor="{StaticResource SurfaceMutedColor}"
+                                Padding="18"
+                                Stroke="{StaticResource BorderColor}"
+                                StrokeShape="RoundRectangle 18"
+                                StrokeThickness="1">
+                                <VerticalStackLayout Spacing="14">
+                                    <Label Style="{StaticResource SectionTitle}" Text="Totals" />
+                                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="10">
+                                        <Label Style="{StaticResource MutedLabel}" Text="Subtotal" />
+                                        <Label
+                                            Grid.Column="1"
+                                            Text="{Binding Subtotal, StringFormat='${0:F2}'}" />
+                                        <Label
+                                            Grid.Row="1"
+                                            Style="{StaticResource MutedLabel}"
+                                            Text="Sales Tax (8.5%)" />
+                                        <Label
+                                            Grid.Row="1"
+                                            Grid.Column="1"
+                                            Text="{Binding Tax, StringFormat='${0:F2}'}" />
+                                    </Grid>
+                                    <BoxView
+                                        BackgroundColor="{StaticResource BorderColor}"
+                                        HeightRequest="1" />
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="20"
+                                            Text="Grand Total" />
+                                        <Label
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontSize="24"
+                                            Text="{Binding GrandTotal, StringFormat='${0:F2}'}" />
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Button
+                                BackgroundColor="{StaticResource AccentColor}"
+                                Command="{Binding ConfirmCommand}"
+                                FontSize="17"
+                                Padding="16,14"
+                                Text="Confirm Order" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

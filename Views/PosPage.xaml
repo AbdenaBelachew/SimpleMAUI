@@ -1,0 +1,230 @@
+<ContentPage
+    x:Class="MauiPosAssessment.Views.PosPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:m="clr-namespace:MauiPosAssessment.Models"
+    xmlns:vm="clr-namespace:MauiPosAssessment.ViewModels"
+    Title="Cashier Checkout">
+    <Grid
+        Padding="24"
+        ColumnDefinitions="1.3*,420"
+        ColumnSpacing="22"
+        RowDefinitions="Auto,*">
+        <VerticalStackLayout Grid.ColumnSpan="2" Margin="0,0,0,18">
+            <Label
+                FontAttributes="Bold"
+                FontSize="30"
+                Text="Cashier Checkout" />
+            <Label
+                Style="{StaticResource MutedLabel}"
+                Text="Build the order, review totals, and complete payment from one clean workspace." />
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" RowDefinitions="Auto,*">
+            <Border Style="{StaticResource CardBorder}">
+                <Grid ColumnDefinitions="*,220" ColumnSpacing="14">
+                    <SearchBar
+                        Placeholder="Search product or SKU"
+                        Text="{Binding SearchText}" />
+                    <Picker
+                        Grid.Column="1"
+                        ItemsSource="{Binding Categories}"
+                        SelectedItem="{Binding SelectedCategory}"
+                        Title="Category" />
+                </Grid>
+            </Border>
+
+            <CollectionView
+                Grid.Row="1"
+                ItemsSource="{Binding Products}"
+                SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout ItemSpacing="10" Orientation="Vertical" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="m:Product">
+                        <Border Style="{StaticResource CardBorder}" Padding="16">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="18">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="18"
+                                        Text="{Binding Name}" />
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label
+                                            Style="{StaticResource MutedLabel}"
+                                            Text="{Binding Sku}" />
+                                        <Label
+                                            Style="{StaticResource MutedLabel}"
+                                            Text="|" />
+                                        <Label
+                                            Style="{StaticResource MutedLabel}"
+                                            Text="{Binding Category}" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                                <HorizontalStackLayout
+                                    Grid.Column="1"
+                                    Spacing="14"
+                                    VerticalOptions="Center">
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="20"
+                                        Text="{Binding Price, StringFormat='${0:F2}'}"
+                                        VerticalOptions="Center" />
+                                    <Button
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PosViewModel}}, Path=AddCommand}"
+                                        CommandParameter="{Binding .}"
+                                        Text="Add" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <Border
+            Grid.Row="1"
+            Grid.Column="1"
+            Style="{StaticResource CardBorder}"
+            Margin="0"
+            Padding="20">
+            <Grid RowDefinitions="Auto,*,Auto,Auto" RowSpacing="16">
+                <VerticalStackLayout>
+                    <Label Style="{StaticResource SectionTitle}" Text="Current Cart" />
+                    <Label
+                        Style="{StaticResource MutedLabel}"
+                        Text="Adjust quantities before taking payment." />
+                </VerticalStackLayout>
+
+                <CollectionView
+                    Grid.Row="1"
+                    ItemsSource="{Binding CartItems}"
+                    SelectionMode="None">
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout
+                            HorizontalOptions="Center"
+                            Margin="0,48"
+                            Spacing="8">
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="18"
+                                HorizontalTextAlignment="Center"
+                                Text="{Binding EmptyCartMessage}" />
+                            <Label
+                                Style="{StaticResource MutedLabel}"
+                                HorizontalTextAlignment="Center"
+                                Text="Add products from the catalog to start an order." />
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout ItemSpacing="10" Orientation="Vertical" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="m:CartItem">
+                            <Border
+                                BackgroundColor="{StaticResource SurfaceMutedColor}"
+                                Padding="12"
+                                Stroke="{StaticResource BorderColor}"
+                                StrokeShape="RoundRectangle 16"
+                                StrokeThickness="1">
+                                <Grid
+                                    ColumnDefinitions="*,Auto"
+                                    RowDefinitions="Auto,Auto"
+                                    RowSpacing="8">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label
+                                            FontAttributes="Bold"
+                                            Text="{Binding Product.Name}" />
+                                        <Label
+                                            Style="{StaticResource MutedLabel}"
+                                            Text="{Binding LineTotal, StringFormat='Line total: ${0:F2}'}" />
+                                    </VerticalStackLayout>
+                                    <Button
+                                        Grid.Column="1"
+                                        BackgroundColor="Transparent"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PosViewModel}}, Path=RemoveCommand}"
+                                        CommandParameter="{Binding .}"
+                                        Text="Remove"
+                                        TextColor="{StaticResource DangerColor}" />
+                                    <HorizontalStackLayout
+                                        Grid.Row="1"
+                                        Grid.ColumnSpan="2"
+                                        HorizontalOptions="End"
+                                        Spacing="10">
+                                        <Button
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PosViewModel}}, Path=DecreaseCommand}"
+                                            CommandParameter="{Binding .}"
+                                            HeightRequest="38"
+                                            Text="-"
+                                            WidthRequest="42" />
+                                        <Label
+                                            FontAttributes="Bold"
+                                            Text="{Binding Quantity, StringFormat='Qty {0}'}"
+                                            VerticalOptions="Center" />
+                                        <Button
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PosViewModel}}, Path=IncreaseCommand}"
+                                            CommandParameter="{Binding .}"
+                                            HeightRequest="38"
+                                            Text="+"
+                                            WidthRequest="42" />
+                                    </HorizontalStackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Border
+                    Grid.Row="2"
+                    BackgroundColor="{StaticResource SurfaceMutedColor}"
+                    Padding="16"
+                    Stroke="{StaticResource BorderColor}"
+                    StrokeShape="RoundRectangle 18"
+                    StrokeThickness="1">
+                    <Grid
+                        ColumnDefinitions="*,Auto"
+                        RowDefinitions="Auto,Auto,Auto"
+                        RowSpacing="8">
+                        <Label Style="{StaticResource MutedLabel}" Text="Subtotal" />
+                        <Label
+                            Grid.Column="1"
+                            Text="{Binding Subtotal, StringFormat='${0:F2}'}" />
+                        <Label
+                            Grid.Row="1"
+                            Style="{StaticResource MutedLabel}"
+                            Text="Sales Tax (8.5%)" />
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Text="{Binding Tax, StringFormat='${0:F2}'}" />
+                        <Label
+                            Grid.Row="2"
+                            FontAttributes="Bold"
+                            FontSize="20"
+                            Text="Grand Total" />
+                        <Label
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            FontAttributes="Bold"
+                            FontSize="22"
+                            Text="{Binding GrandTotal, StringFormat='${0:F2}'}" />
+                    </Grid>
+                </Border>
+
+                <VerticalStackLayout Grid.Row="3" Spacing="8">
+                    <Button
+                        BackgroundColor="{StaticResource AccentColor}"
+                        Command="{Binding ReviewCheckoutCommand}"
+                        FontSize="17"
+                        Padding="16,14"
+                        Text="Continue to Checkout" />
+                    <Label
+                        Style="{StaticResource MutedLabel}"
+                        HorizontalTextAlignment="Center"
+                        Text="Choose Cash or Card on the checkout screen." />
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,16 @@
+<Shell
+    x:Class="MauiPosAssessment.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#FFFFFF"
+    FlyoutBackgroundColor="#FFFFFF"
+    ForegroundColor="#14213D"
+    TabBarBackgroundColor="#FFFFFF"
+    TitleColor="#14213D">
+    <FlyoutItem Route="checkout" Title="Checkout">
+        <ShellContent x:Name="PosContent" />
+    </FlyoutItem>
+    <FlyoutItem Route="order-history" Title="Order History">
+        <ShellContent x:Name="OrderHistoryContent" />
+    </FlyoutItem>
+</Shell>

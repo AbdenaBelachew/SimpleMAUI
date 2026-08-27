@@ -1,0 +1,46 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Open the .csproj directly or regenerate with: dotnet new sln -n MauiPosAssessment
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MauiPosAssessment", "MauiPosAssessment.csproj", "{2E3278F3-2B18-49D7-ACE2-36837B6C936C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MauiPosAssessment.Tests", "MauiPosAssessment.Tests\MauiPosAssessment.Tests.csproj", "{0DA38EEF-AE2F-4A2B-BB7B-9627CBF5DBE5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2E3278F3-2B18-49D7-ACE2-36837B6C936C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2E3278F3-2B18-49D7-ACE2-36837B6C936C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2E3278F3-2B18-49D7-ACE2-36837B6C936C}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{2E3278F3-2B18-49D7-ACE2-36837B6C936C}.Debug|x64.Build.0 = Debug|Any CPU
+		{2E3278F3-2B18-49D7-ACE2-36837B6C936C}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{2E3278F3-2B18-49D7-ACE2-36837B6C936C}.Debug|x86.Build.0 = Debug|Any CPU
+		{2E3278F3-2B18-49D7-ACE2-36837B6C936C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2E3278F3-2B18-49D7-ACE2-36837B6C936C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2E3278F3-2B18-49D7-ACE2-36837B6C936C}.Release|x64.ActiveCfg = Release|Any CPU
+		{2E3278F3-2B18-49D7-ACE2-36837B6C936C}.Release|x64.Build.0 = Release|Any CPU
+		{2E3278F3-2B18-49D7-ACE2-36837B6C936C}.Release|x86.ActiveCfg = Release|Any CPU
+		{2E3278F3-2B18-49D7-ACE2-36837B6C936C}.Release|x86.Build.0 = Release|Any CPU
+		{0DA38EEF-AE2F-4A2B-BB7B-9627CBF5DBE5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0DA38EEF-AE2F-4A2B-BB7B-9627CBF5DBE5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0DA38EEF-AE2F-4A2B-BB7B-9627CBF5DBE5}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{0DA38EEF-AE2F-4A2B-BB7B-9627CBF5DBE5}.Debug|x64.Build.0 = Debug|Any CPU
+		{0DA38EEF-AE2F-4A2B-BB7B-9627CBF5DBE5}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{0DA38EEF-AE2F-4A2B-BB7B-9627CBF5DBE5}.Debug|x86.Build.0 = Debug|Any CPU
+		{0DA38EEF-AE2F-4A2B-BB7B-9627CBF5DBE5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0DA38EEF-AE2F-4A2B-BB7B-9627CBF5DBE5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0DA38EEF-AE2F-4A2B-BB7B-9627CBF5DBE5}.Release|x64.ActiveCfg = Release|Any CPU
+		{0DA38EEF-AE2F-4A2B-BB7B-9627CBF5DBE5}.Release|x64.Build.0 = Release|Any CPU
+		{0DA38EEF-AE2F-4A2B-BB7B-9627CBF5DBE5}.Release|x86.ActiveCfg = Release|Any CPU
+		{0DA38EEF-AE2F-4A2B-BB7B-9627CBF5DBE5}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
